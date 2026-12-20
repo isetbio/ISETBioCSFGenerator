@@ -40,11 +40,7 @@ function thresholdRet = t_spatialCSF(options)
 % Examples:
 %{
      % Validate without meta contrast
-
-     % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-     % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-     validationThresholds                = [0.0418    0.0783    0.1540    0.6759];
-     validationThresholdsForZ1Z2Z3setTo0 = [0.0374    0.0728    0.1532    0.6289];
+     validationThresholds = [0.0393    0.0787    0.1459    0.6844];
 
      t_spatialCSF('useMetaContrast', false, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -57,10 +53,7 @@ function thresholdRet = t_spatialCSF(options)
         'validationThresholds', validationThresholds);
 
      % Validate with meta contrast
-     % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-     % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-     validationThresholds                = [0.0418    0.0783    0.1540    0.6759];
-     validationThresholdsForZ1Z2Z3setTo0 = [0.0374    0.0728    0.1523    0.6289];
+     validationThresholds = [0.0393    0.0787    0.1459    0.6844];
 
      t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -73,10 +66,7 @@ function thresholdRet = t_spatialCSF(options)
         'validationThresholds', validationThresholds);
 
      % Validate with meta contrast, more frames
-     % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-     % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-     validationThresholds                = [0.0208    0.0370    0.0770    0.3300];
-     validationThresholdsForZ1Z2Z3setTo0 = [0.0192    0.0388    0.0826    0.3175];
+     validationThresholds = [0.0200    0.0353    0.0714    0.2962];
 
      t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -88,13 +78,9 @@ function thresholdRet = t_spatialCSF(options)
         'temporalFilterValues', [], ...
         'oiPadMethod', 'mean', ...
         'validationThresholds',  validationThresholds);
-     
-    % Verify that Gaussian noise works, as well as template classifier
 
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0997    0.1703    0.3581    1.0000];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0929    0.1812    0.3841    1.0000];
+    % Verify that Gaussian noise works, as well as template classifier
+    validationThresholds = [0.0961    0.1543    0.3519    1.0000];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -107,10 +93,7 @@ function thresholdRet = t_spatialCSF(options)
         'validationThresholds', validationThresholds);
 
     % Verify that rcePcaSVM works
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0377    0.0796    0.1427    0.6956];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0407    0.0844    0.1643    0.6968];
+    validationThresholds                = [0.0376    0.0762    0.1543    0.6195];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -245,7 +228,7 @@ arguments
 
     % Varied stimulus parameter
     options.spatialFreqs (1,:) double = [4, 8, 16, 32];
-    
+
     % Fixed stimulus parameters
     options.employMosaicSpecificConeFundamentals (1,1) logical = false;
     options.meanLuminanceCdPerM2 (1,:) double = 40;
@@ -259,7 +242,7 @@ arguments
     options.frameDurationSeconds (1,1) double = 0.1;
     options.stimDurationTemporalCycles (1,1) double = 1
     options.temporalFrequencyHz (1,1) double = 5;
-    
+
 
     % Stimulus size
     options.stimSizeDegs (1,1) double = 0.5;
@@ -276,7 +259,7 @@ arguments
     % not require that these sum to 1.  If you want to preserve signal
     % magnitude, you can normalize the filter values yourself, so that they
     % sum to 1.
-    % 
+    %
     % This can also be set to 'photocurrentImpulseResponseBased', in which
     % case the filter values are computed on the fly
     %
@@ -331,7 +314,7 @@ arguments
     options.maxVisualizedNoisyResponseInstanceStimuli = 1
     options.figureFileBase (1,:) char = [];
     options.resultsFileBase (1,:) char = [];
-    
+
     % Computed thresholds filename
     options.thresholdsDataFileName (1,:) char = '';
 
@@ -433,9 +416,9 @@ if (isempty(options.figureFileBase))
         whichClassifierEngine,mRGCOutputSignalType));
 else
     figureFileBase = fullfile(options.figureFileBase, ...
-    sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
-    useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
-    whichClassifierEngine,mRGCOutputSignalType));
+        sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
+        useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
+        whichClassifierEngine,mRGCOutputSignalType));
 end
 
 if (~exist(figureFileBase, 'dir'))
@@ -456,8 +439,8 @@ else
 end
 
 if (~exist(resultsFileBase, 'dir'))
-        mkdir(resultsFileBase);
-        fprintf('Generated figure sub-directory at %s\n', resultsFileBase);
+    mkdir(resultsFileBase);
+    fprintf('Generated figure sub-directory at %s\n', resultsFileBase);
 end
 
 if (~isempty(options.responseVideoFileName)) && (ischar(options.responseVideoFileName))
@@ -495,7 +478,7 @@ if (~isempty(temporalFilterValues))
     if (ischar(temporalFilterValues) & strcmp(temporalFilterValues,'photocurrentImpulseResponseBased'))
         temporalFilter.temporalSupport = '';
         temporalFilter.filterValues = temporalFilterValues;
-        
+
     elseif (ischar(temporalFilterValues) & strcmp(temporalFilterValues,'watsonFilter'))
         % Watson filter, computed here
         [~,watsonParams] = WatsonFilter([],[]);
@@ -546,7 +529,7 @@ if (strcmp(presentationMode, 'static'))
     % DHB: I DON'T QUITE UNDERSTAND THE TWO CASES HERE.  WHY DON'T WE JUST
     % SPECIFY STATIC OR DYNAMIC AS AN OPTION?
     stimulusDuration = framesNum*frameDurationSeconds;
-    
+
     if (~useFixationalEMs && isempty(temporalFilter) && framesNum == 1)
         gratingSceneParams = struct( ...
             'meanLuminanceCdPerM2', meanLuminanceCdPerM2, ...
@@ -580,7 +563,7 @@ if (strcmp(presentationMode, 'static'))
     end
 
 else
-    % Non-static 
+    % Non-static
     stimulusDuration = stimDurationTemporalCycles*frameDurationSeconds;
 
     temporalModulationParams.stimOnFrameIndices = [];
@@ -649,8 +632,8 @@ switch (whichNoiseFreeNre)
             if (...
                     all(tmpPstruct.rgcMosaicSurroundOptimization.mosaicEccDegs == mRGCRawEccDegs) && ...
                     all(tmpPstruct.rgcMosaicSurroundOptimization.mosaicSizeDegs == mRGCRawSizeDegs) ...
-               )
-                    theMatchingRGCmosaicName = synthesizedRGCmosaicNames{iName};
+                    )
+                theMatchingRGCmosaicName = synthesizedRGCmosaicNames{iName};
             end
         end
 
@@ -732,7 +715,7 @@ switch (whichNoiseFreeNre)
         nreNoiseFreeParams.temporalFilter = temporalFilter;
 
 
-       
+
 
         % Sanity check on the amount of mRGCMosaicVMembraneGaussianNoiseSigma for
         % the specified noiseFreeParams.mRGCMosaicParams.inputSignalType
@@ -800,6 +783,9 @@ switch (whichNoiseFreeNre)
         nreNoiseFreeParams = nreNoiseFreeSceneAsResponses;
         nreNoiseFreeParams.frameDurationSeconds = frameDurationSeconds;
 
+        % No optics, so set this to an empty struct
+        nreNoiseFreeParams.opticsParams = struct();
+
         % This scene engine should not use cone contrast, no matter what
         useConeContrast = false;
 
@@ -827,7 +813,7 @@ switch (whichNoisyInstanceNre)
         nreNoisyInstancesParams = nreNoisyInstancesGaussian;
         nreNoisyInstancesParams.sigma = gaussianSigma;
 
-   case 'Photocurrent'
+    case 'Photocurrent'
         nreNoisyInstancesComputeFunction = @nreNoisyInstancesPhotocurrentNoise;
         nreNoisyInstancesParams = [];
     otherwise
@@ -840,38 +826,38 @@ if (zeroPistonAndTiltZernikeCoefficients)
     nreNoiseFreeParams.opticsParams.withZeroedPistonAndTiltZernikeCoefficients = true;
 end
 
-if (employMosaicSpecificConeFundamentals) 
-   % For this computation we need the input cone mosaic and the optics that
-   % will be used for the rest of the computation
-
-   switch (whichNoiseFreeNre)
-       case 'mRGCMosaic'
-           mosaicParams = nreNoiseFreeParams.mRGCMosaicParams;
-       case 'excitationsCmosaic'
-           mosaicParams = nreNoiseFreeParams.coneMosaicParams;
-       otherwise
-           error('noiseFreeNRE must be either ''mRGCMosaic'', or ''excitationsCmosaic''.');
-   end % switch (whichNoiseFreeNre)
-
-   
-   [theOI,theMosaic] = generateOpticsAndMosaicFromParams(...
-            nreNoiseFreeParams.opticsParams, ...
-            [], ...
-            mosaicParams);
+if (employMosaicSpecificConeFundamentals)
+    % For this computation we need the input cone mosaic and the optics that
+    % will be used for the rest of the computation
 
     switch (whichNoiseFreeNre)
-           case 'mRGCMosaic'
-               theConeMosaic = theMosaic.inputConeMosaic;
-           case 'excitationsCmosaic'
-               theConeMosaic = theMosaic;
+        case 'mRGCMosaic'
+            mosaicParams = nreNoiseFreeParams.mRGCMosaicParams;
+        case 'excitationsCmosaic'
+            mosaicParams = nreNoiseFreeParams.coneMosaicParams;
+        otherwise
+            error('noiseFreeNRE must be either ''mRGCMosaic'', or ''excitationsCmosaic''.');
+    end % switch (whichNoiseFreeNre)
+
+
+    [theOI,theMosaic] = generateOpticsAndMosaicFromParams(...
+        nreNoiseFreeParams.opticsParams, ...
+        [], ...
+        mosaicParams);
+
+    switch (whichNoiseFreeNre)
+        case 'mRGCMosaic'
+            theConeMosaic = theMosaic.inputConeMosaic;
+        case 'excitationsCmosaic'
+            theConeMosaic = theMosaic;
     end
 
     % Compute the custom cone fundamentals and store them in gratingSceneParams
     % so in the next pass, we can generate the desired scene
     maxConesNumForAveraging = 3;
     gratingSceneParams.customConeFundamentals = visualStimulusGenerator.coneFundamentalsForPositionWithinConeMosaic(...
-            theConeMosaic, theOI, ...
-            mosaicEccDegs, gratingSceneParams.fovDegs, maxConesNumForAveraging);
+        theConeMosaic, theOI, ...
+        mosaicEccDegs, gratingSceneParams.fovDegs, maxConesNumForAveraging);
 
     % Dont need these anymore
     clear 'theConeMosaic'
@@ -989,7 +975,7 @@ if (isempty(options.psychometricCurveSamplesNum))
     questEnginePara = struct( ...
         'qpPF',@qpPFWeibullLog, ...
         'minTrial', 1280, ...
-        'maxTrial', 1280, ... 
+        'maxTrial', 1280, ...
         'numEstimator', 1, ...
         'stopCriterion', 0.05);
 else
@@ -1008,14 +994,14 @@ dataFig = figure(floor(sum(datevec(datetime('now'))*100))); clf;
 set(dataFig, 'Position', [10 10 2000 800], 'Color', [1 1 1]);
 
 subplotPosVectors = NicePlot.getSubPlotPosVectors(...
-       'rowsNum', 2, ...
-       'colsNum', length(spatialFreqs), ...
-       'heightMargin',  0.06, ...
-       'widthMargin',    0.02, ...
-       'leftMargin',     0.02, ...
-       'rightMargin',    0.00, ...
-       'bottomMargin',   0.04, ...
-       'topMargin',      0.01);
+    'rowsNum', 2, ...
+    'colsNum', length(spatialFreqs), ...
+    'heightMargin',  0.06, ...
+    'widthMargin',    0.02, ...
+    'leftMargin',     0.02, ...
+    'rightMargin',    0.00, ...
+    'bottomMargin',   0.04, ...
+    'topMargin',      0.01);
 
 for idx = 1:length(spatialFreqs)
     axTop{idx}  = subplot('Position', subplotPosVectors(1,idx).v);
@@ -1040,7 +1026,7 @@ for idx = 1:length(spatialFreqs)
     % method, as long as we add code that tracks the EM paths and sets up a
     % new metaContrast calculation for each one.
     if (useFixationalEMs)
-        % Check that flags are OK.  
+        % Check that flags are OK.
         if (useMetaContrast)
             if (~testEMsMatchTrain) || (nTrainEMs > 1) || (nTestEMs > 1)
                 error('There must be either no EMs or only one EM path total to use metaContrast method at present');
@@ -1078,7 +1064,7 @@ for idx = 1:length(spatialFreqs)
         trainFixationalEMObj.compute(stimulusDuration, frameDurationSeconds, nTrainEMs, emComputeVelocitySignal, ...
             'centerPaths', emCenterPaths, 'centerPathsAtSpecificTimeMsec', emCenterPathsAtSpecificTimeMsec);
 
-        % And this one for testing. 
+        % And this one for testing.
         testFixationalEMObj = fixationalEM;
         testFixationalEMObj.microSaccadeType = emMicrosaccadeType;
         testFixationalEMObj.randomSeed = emRandomSeed;
@@ -1087,7 +1073,7 @@ for idx = 1:length(spatialFreqs)
 
         % Make the EM seed what it was before the em path generation.
         rng(seedBeforeEMGeneration);
-     
+
         % For case where test matches training, copy in training EM paths
         % to test EM object.
         if (testEMsMatchTrain)
