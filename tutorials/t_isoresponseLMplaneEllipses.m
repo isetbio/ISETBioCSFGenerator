@@ -6,13 +6,13 @@ function t_isoresponseLMplaneEllipses(options)
 %
 % Description:
 %   Illustrates how to compute threshold iso-response ellipses on the LM
-%   contrast plane using either CMosaic- or  mRGCmosaic- based response engines. 
-%   In the case that an mRGCMosaic response engine is used, this tutorial also 
+%   contrast plane using either CMosaic- or  mRGCmosaic- based response engines.
+%   In the case that an mRGCMosaic response engine is used, this tutorial also
 %   illustrates two additional options;
 
-%   (a) how to simulate an mRGCmosaic with light increment (ON) and 
+%   (a) how to simulate an mRGCmosaic with light increment (ON) and
 %       light-decrement (OFF) neurons, although we currently only have ON-center mRGCmosaics
-%   (b) how to simulate a non-linear activation function 
+%   (b) how to simulate a non-linear activation function
 %
 %   This tutorial was used to generate the examples ellipses that were
 %   included in the computational aim of the 2025 R-01 grant.
@@ -54,10 +54,10 @@ arguments
     %            'mRGCMosaic'
     options.whichNoiseFreeNre (1,:) char  = 'excitationsCmosaic'
 
-    % If the neural model is mRGCMosaic, can specify where to pick 
+    % If the neural model is mRGCMosaic, can specify where to pick
     % off neural responses.
     %    Choices: 'mRGCs' (default). Use mRGC signals.
-    %             'cones'.  Use the cone excitations (or contrast) 
+    %             'cones'.  Use the cone excitations (or contrast)
     options.mRGCOutputSignalType (1,:) char = 'mRGCs'
 
     % If the neural model is mRGCMosaic, we need to specify the following
@@ -76,22 +76,22 @@ arguments
         char ...
         {...
         mustBeMember(options.synthesizedRGCmosaicOpticsSubjectName, ...
-            { ...
-            'JCNpaperDefaultSubject' ...
-            'JCNpaperSecondSubject' ...
-            'VSS2024TalkFirstSubject' ...
-            'VSS2024TalkSecondSubject' ...
-            'JCNpaperStrehlRatio_0.87' ...
-            'JCNpaperStrehlRatio_0.72' ...
-            'JCNpaperStrehlRatio_0.59' ...
-            'JCNpaperStrehlRatio_0.60' ...
-            'JCNpaperStrehlRatio_0.27' ...
-            'JCNpaperStrehlRatio_0.23' ...
-            'JCNpaperStrehlRatio_0.21' ...
-            'JCNpaperStrehlRatio_0.19' ...
-            'JCNpaperStrehlRatio_0.09' ...
-            } ...
-            ) ...
+        { ...
+        'JCNpaperDefaultSubject' ...
+        'JCNpaperSecondSubject' ...
+        'VSS2024TalkFirstSubject' ...
+        'VSS2024TalkSecondSubject' ...
+        'JCNpaperStrehlRatio_0.87' ...
+        'JCNpaperStrehlRatio_0.72' ...
+        'JCNpaperStrehlRatio_0.59' ...
+        'JCNpaperStrehlRatio_0.60' ...
+        'JCNpaperStrehlRatio_0.27' ...
+        'JCNpaperStrehlRatio_0.23' ...
+        'JCNpaperStrehlRatio_0.21' ...
+        'JCNpaperStrehlRatio_0.19' ...
+        'JCNpaperStrehlRatio_0.09' ...
+        } ...
+        ) ...
         } ...
         = 'JCNpaperSecondSubject';
 
@@ -184,7 +184,7 @@ arguments
     % Varied stimulus parameter
     options.examinedDirectionsOnLMplane (1,:) double = 0:45:315;
 
-    % The reference LMS cone contrat with respect to which the 
+    % The reference LMS cone contrat with respect to which the
     % the examinedDirectionsOnLMplane are used for compute the
     % tested LMS cone contrsts.
     % For contrasts symmetric around the background,
@@ -211,7 +211,7 @@ arguments
     options.stimDurationTemporalCycles (1,1) double = 1
     options.temporalFrequencyHz (1,1) double = 5;
 
-    
+
     % Stimulus size
     options.stimSizeDegs (1,1) double = 0.5;
     options.pixelsNum (1,1) double = 128;
@@ -229,7 +229,7 @@ arguments
     % not require that these sum to 1.  If you want to preserve signal
     % magnitude, you can normalize the filter values yourself, so that they
     % sum to 1.
-    % 
+    %
     % This can also be set to 'photocurrentImpulseResponseBased', in which
     % case the filter values are computed on the fly
     %
@@ -270,10 +270,10 @@ arguments
 
     % Number of psychometric curve samples
     options.psychometricCurveSamplesNum (1,:) double = 3
-    
+
     % Verbose?
     options.verbose (1,1) logical = true
-    
+
     % Visualize the output of each compute (useful for debuging code)
     % Scene and response visualization are controlled separately.
     options.visualizeEachScene (1,1) logical = false
@@ -425,7 +425,7 @@ if (~isempty(temporalFilterValues))
     if (ischar(temporalFilterValues) & strcmp(temporalFilterValues,'photocurrentImpulseResponseBased'))
         temporalFilter.temporalSupport = '';
         temporalFilter.filterValues = temporalFilterValues;
-        
+
     elseif (ischar(temporalFilterValues) & strcmp(temporalFilterValues,'watsonFilter'))
         % Watson filter, computed here
         [~,watsonParams] = WatsonFilter([],[]);
@@ -468,20 +468,20 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     referenceLMSconeContrast = referenceLMSconeContrasts(iRefContrast,:);
 
     fprintf('Running simulation for reference contrast %d of %d\n', iRefContrast, size(referenceLMSconeContrasts,1));
-    
+
     % Thresholds filename
     thresholdsDataFileName = ...
-            sprintf('%sCSF_SF_%2.2fCPD_Optics_%s_EccDegs_x%2.1f_%2.1f_SizeDegs_%2.1fx%2.1f_OriDegs_%2.0f_RefLMScontrast_%2.1f_%2.1f_%2.1f%s.mat', ...
-            mRGCOutputSignalType, ...
-            examinedSpatialFrequencyCPD, ...
-            opticsType, ...
-            mosaicEccDegs(1), mosaicEccDegs(2), ...
-            mosaicSizeDegs(1),mosaicSizeDegs(2), ...
-            orientationDegs, ...
-            referenceLMSconeContrast(1)*100, ...
-            referenceLMSconeContrast(2)*100, ...
-            referenceLMSconeContrast(3)*100, ...
-            presentationMode);
+        sprintf('%sCSF_SF_%2.2fCPD_Optics_%s_EccDegs_x%2.1f_%2.1f_SizeDegs_%2.1fx%2.1f_OriDegs_%2.0f_RefLMScontrast_%2.1f_%2.1f_%2.1f%s.mat', ...
+        mRGCOutputSignalType, ...
+        examinedSpatialFrequencyCPD, ...
+        opticsType, ...
+        mosaicEccDegs(1), mosaicEccDegs(2), ...
+        mosaicSizeDegs(1),mosaicSizeDegs(2), ...
+        orientationDegs, ...
+        referenceLMSconeContrast(1)*100, ...
+        referenceLMSconeContrast(2)*100, ...
+        referenceLMSconeContrast(3)*100, ...
+        presentationMode);
 
     if (debugStimulusConfig)
         rmsLMconeContrast = 1.0;
@@ -492,7 +492,7 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     [theDeltaLMSconeContrastDirections, examinedDirectionsOnLMplane] = ...
         computeLMSconeContrastDirections(rmsLMconeContrast, examinedDirectionsOnLMplane);
 
-    % Add the reference LMScone contrast. 
+    % Add the reference LMScone contrast.
     % For contrasts symmetric around the background,
     % referenceLMSconeContrast should be set to [0 0 0]
     theLMSconeContrastDirections = bsxfun(@plus, theDeltaLMSconeContrastDirections, referenceLMSconeContrast(:));
@@ -521,13 +521,13 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
         % Non-static. Add temporal parameters
         stimulusDuration = stimDurationTemporalCycles*frameDurationSeconds;
-        
+
         temporalModulationParams.stimOnFrameIndices = [];
         temporalModulationParams.stimDurationFramesNum = [];
         temporalModulationParams.phaseDirection = 1;
         temporalModulationParams.stimDurationTemporalCycles = stimDurationTemporalCycles;
         temporalModulationParams.temporalFrequencyHz = temporalFrequencyHz;
-    
+
         gratingSceneParams.temporalModulationParams = temporalModulationParams;
     end
 
@@ -547,48 +547,48 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     end
 
     for iStep = 1:setupStepsRequired
-    
-        %% Configure our stimulus scene engines 
+
+        %% Configure our stimulus scene engines
         [theBackgroundSceneEngine, theNullSceneEngine, theTestSceneEngines] = configureStimulusSceneEngines(...
             theDeltaLMSconeContrastDirections, referenceLMSconeContrast, ...
             examinedSpatialFrequencyCPD, ...
             gratingSceneParams, contrastCorrection);
-    
+
         if ((employMosaicSpecificConeFundamentals) && (iStep == setupStepsRequired))
             % Do not redo the neural engine installation. Just the stimulus
             % scene engines above (with the customConeFundamentals, the second
             % time around)
             continue;
         end
-    
-            
+
+
         %% Neural response engines
         %
         % Setup the noise-free neural response engine
         switch (whichNoiseFreeNre)
-            
+
             case 'mRGCMosaic'
                 % Set the compute function
                 nreNoiseFreeComputeFunction = @nreNoiseFreeMidgetRGCMosaic;
-        
+
                 % Get default params struct
                 nreNoiseFreeParams = nreNoiseFreeMidgetRGCMosaic([],[],[],[], ...
                     'oiPadMethod',oiPadMethod);
-                
+
                 % Modify certain parameters of interest
                 % Pre-baked mRGC mosaic name
                 nreNoiseFreeParams.mosaicParams.rgcMosaicName = synthesizedRGCmosaicName;
-        
+
                 % Optics used to synthesize the mRGCMosaic
                 nreNoiseFreeParams.mosaicParams.opticsSubjectName = synthesizedRGCmosaicOpticsSubjectName;
-        
+
                 % Target visualSTF of synthesized mRGCmosaic
                 nreNoiseFreeParams.mosaicParams.targetVisualSTFdescriptor = synthesizedRGCmosaicTargetVisualSTFdescriptor;
-        
+
                 % Input cone mosaic with a cone density for human retinas
                 nreNoiseFreeParams.mosaicParams.coneMosaicSpecies = synthesizedRGCmosaicConeMosaicSpecies;
-    
-    
+
+
                 % 2. We can crop the mRGCmosaic to some desired size.
                 %    Passing [] for sizeDegs will not crop.
                 %    Passing [] for eccentricityDegs will crop the mosaic at its center.
@@ -597,10 +597,10 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                     'eccentricityDegs', mosaicEccDegs, ...
                     'visualizeSpatialRelationshipToSourceMosaic', visualizeCroppedRGCmosaicRelationshipToSynthesizedMosaic ...
                     );
-        
+
                 % 3. Set the input cone mosaic integration time to match the stimulus frame duration
                 nreNoiseFreeParams.mRGCMosaicParams.coneIntegrationTimeSeconds = gratingSceneParams.frameDurationSeconds;
-        
+
                 % 4. Set the noise level.
                 %
                 % Post-cone summation noise is additive Gaussian noise with a desired
@@ -622,21 +622,21 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                             error('Unknown mRGC output signal type specified');
                     end
                 end
-        
+
                 % 5. Optics type
                 nreNoiseFreeParams.opticsParams.type = opticsType;
-        
+
                 % Handle cone contrast setting
                 if (useConeContrast)
                     nreNoiseFreeParams.mRGCMosaicParams.inputSignalType = 'coneContrast';
                 else
                     nreNoiseFreeParams.mRGCMosaicParams.inputSignalType = 'coneExcitations';
                 end
-       
-        
+
+
                 % Handle temporal filter
                 nreNoiseFreeParams.temporalFilter = temporalFilter;
-        
+
                 % Sanity check on the amount of mRGCMosaicVMembraneGaussianNoiseSigma for
                 % the specified noiseFreeParams.mRGCMosaicParams.inputSignalType
                 switch (nreNoiseFreeParams.mRGCMosaicParams.inputSignalType)
@@ -647,7 +647,7 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                                 gaussianSigma, ...
                                 nreNoiseFreeParams.mRGCMosaicParams.inputSignalType);
                         end
-        
+
                     case 'coneExcitations'
                         % Excitations are unlikely to be of order 1.
                         if (gaussianSigma < 1)
@@ -655,12 +655,12 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                                 gaussianSigma, ...I
                                 nreNoiseFreeParams.mRGCMosaicParams.inputSignalType);
                         end
-        
+
                     otherwise
                         error('Unknown mRGC signal type specified: ''%s''.', nreNoiseFreeParams.mRGCMosaicParams.inputSignalType)
                 end
-        
-        
+
+
                 % NON-LINEARITY
                 if (~isempty(mRGCOutputNonLinearityParams))
                     nreNoiseFreeParams.mRGCMosaicParams.nonLinearitiesList{1} = mRGCOutputNonLinearityParams;
@@ -670,84 +670,87 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
 
                 % Simulate ON-OFF mosaic
-                % All odd-indexes mRGCs will be treated as OFF-center, by inverting their 
+                % All odd-indexes mRGCs will be treated as OFF-center, by inverting their
                 % noise-free responses polarity in nreNoiseFreeMidgetRGCMosaic()
                 nreNoiseFreeParams.mRGCMosaicParams.simulateONOFFmosaic = simulateONOFFmosaic;
-        
-        
+
+
             case 'excitationsCmosaic'
                 % Set the compute function
                 nreNoiseFreeComputeFunction = @nreNoiseFreeCMosaic;
-        
+
                 % Get default params struct
                 nreNoiseFreeParams = nreNoiseFreeCMosaic([],[],[],[], ...
                     'oiPadMethod',oiPadMethod);
-        
+
                 % Modify certain parameters of interest
                 nreNoiseFreeParams.coneMosaicParams.sizeDegs = mosaicSizeDegs;
                 nreNoiseFreeParams.coneMosaicParams.eccDegs = mosaicEccDegs;
-        
+
                 % Set the cone mosaic integration time to match the stimulus frame duration
                 nreNoiseFreeParams.coneMosaicParams.timeIntegrationSeconds = gratingSceneParams.frameDurationSeconds;
-        
+
                 % Handle cone contrast setting
                 if (useConeContrast)
                     nreNoiseFreeParams.coneMosaicParams.outputSignalType = 'coneContrast';
                 else
                     nreNoiseFreeParams.coneMosaicParams.outputSignalType = 'coneExcitations';
                 end
-        
+
                 % No temporal filter
                 nreNoiseFreeParams.temporalFilter = temporalFilter;
-        
+
                 % Set Gaussian sigma in case we're using Gaussian noise below.
                 if (isempty(gaussianSigma))
                     gaussianSigma = 50;
                 end
-       
-        
+
+
             otherwise
                 error('Unsupported noise free neural response engine: ''%s''.', whichNoiseFreeNre);
         end  % switch (whichNoiseFreeNre)
-    
-       
-        if (employMosaicSpecificConeFundamentals) 
+
+
+        if (employMosaicSpecificConeFundamentals)
             % For this computation we need the input cone mosaic and the optics that
             % will be used for the rest of the computation
-    
+
             switch (whichNoiseFreeNre)
-               case 'mRGCMosaic'
-                   mosaicParams = nreNoiseFreeParams.mRGCMosaicParams;
-               case 'excitationsCmosaic'
-                   mosaicParams = nreNoiseFreeParams.coneMosaicParams;
-               otherwise
-                   error('noiseFreeNRE must be either ''mRGCMosaic'', or ''excitationsCmosaic''.');
+                case 'mRGCMosaic'
+                    mosaicParams = nreNoiseFreeParams.mRGCMosaicParams;
+                case 'excitationsCmosaic'
+                    mosaicParams = nreNoiseFreeParams.coneMosaicParams;
+                otherwise
+                    error('noiseFreeNRE must be either ''mRGCMosaic'', or ''excitationsCmosaic''.');
             end % switch (whichNoiseFreeNre)
-    
-            [theOI,theMosaic] = generateOpticsAndMosaicFromParams(...
+
+            [theOI,theMosaic, StrehlRatioOptimizedParams] = generateOpticsAndMosaicFromParams(...
                 nreNoiseFreeParams.opticsParams, ...
                 [], ...
                 mosaicParams);
-    
+
+
+            nreNoiseFreeParams.opticsParams.StrehlRatioOptimizedParams = StrehlRatioOptimizedParams;
+
             switch (whichNoiseFreeNre)
-               case 'mRGCMosaic'
-                   theConeMosaic = theMosaic.inputConeMosaic;
-               case 'excitationsCmosaic'
-                   theConeMosaic = theMosaic;
+                case 'mRGCMosaic'
+                    theConeMosaic = theMosaic.inputConeMosaic;
+                case 'excitationsCmosaic'
+                    theConeMosaic = theMosaic;
             end
-    
+
             % Compute the custom cone fundamentals and store them in gratingSceneParams
             % so in the next pass, we can generate the desired scene
             maxConesNumForAveraging = 3;
             gratingSceneParams.customConeFundamentals = visualStimulusGenerator.coneFundamentalsForPositionWithinConeMosaic(...
                 theConeMosaic, theOI, ...
                 mosaicEccDegs, gratingSceneParams.fovDegs, maxConesNumForAveraging);
-    
+
             % Dont need these anymore
             clear 'theConeMosaic'
             clear 'theMosaic'
         end
-    
+
     end %for iStep = 1:setupStepsRequired
 
 
@@ -759,10 +762,10 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
                 if (nreNoiseFreeParams.mRGCMosaicParams.simulateONOFFmosaic)
                     mRGCLinearityString = sprintf('ON_OFF_Emulation_nLinearRect_''%s''_c50_%1.2f_n%1.1f_s%1.1f', ...
-                    mRGCOutputNonLinearityParams.params.rectification, ...
-                    mRGCOutputNonLinearityParams.params.c50, ...
-                    mRGCOutputNonLinearityParams.params.n, ...
-                    mRGCOutputNonLinearityParams.params.s);
+                        mRGCOutputNonLinearityParams.params.rectification, ...
+                        mRGCOutputNonLinearityParams.params.c50, ...
+                        mRGCOutputNonLinearityParams.params.n, ...
+                        mRGCOutputNonLinearityParams.params.s);
                 else
                     mRGCLinearityString = sprintf('nonLinearRect_''%s''_c50_%1.2f_n%1.1f_s%1.1f', ...
                         mRGCOutputNonLinearityParams.params.rectification, ...
@@ -789,12 +792,12 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
         case 'Poisson'
             nreNoisyInstancesComputeFunction = @nreNoisyInstancesPoisson;
             nreNoisyInstancesParams = nreNoisyInstancesPoisson;
-    
+
         case 'Gaussian'
             nreNoisyInstancesComputeFunction = @nreNoisyInstancesGaussian;
             nreNoisyInstancesParams = nreNoisyInstancesGaussian;
             nreNoisyInstancesParams.sigma = gaussianSigma;
-    
+
         otherwise
             error('Unsupported noisy instances neural response engine: ''%s''.', whichNoisyInstanceNre);
     end % switch (whichNoisyInstanceNre)
@@ -816,10 +819,10 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
     % Set the neuralEngine's various visualization properties
     theNeuralEngine.visualizeEachCompute = visualizeEachResponse;
-    
+
     theNeuralEngine.customVisualizationFunctionHandle = responseVisualizationFunction;
     theNeuralEngine.maxVisualizedNoisyResponseInstances = maxVisualizedNoisyResponseInstances;
-    
+
     %% If using meta contrast, set this up.
     if (useMetaContrast)
         metaSceneEngineParams = sceMetaContrast;
@@ -828,11 +831,11 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                 sprintf('TEST stimulus meta-engine (reference contrast = 0 0 0)');
         else
             metaSceneEngineParams.sceneEngineName = ...
-            sprintf('TEST stimulus meta-engine (reference contrast: %2.3f %2.3f %2.3f)', ...
+                sprintf('TEST stimulus meta-engine (reference contrast: %2.3f %2.3f %2.3f)', ...
                 referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3));
         end
         theMetaSceneEngine = sceneEngine(@sceMetaContrast,metaSceneEngineParams);
-    
+
         metaNullSceneEngineParams = sceMetaContrast;
         if (isempty(referenceLMSconeContrast))
             metaNullSceneEngineParams.sceneEngineName = ...
@@ -840,7 +843,7 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
         else
             metaNullSceneEngineParams.sceneEngineName = ...
                 sprintf('NULL stimulus meta engine (reference contrast: %2.3f %2.3f %2.3f)', ...
-                    referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3));
+                referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3));
         end
         theNullSceneMetaEngine = sceneEngine(@sceMetaContrast,metaNullSceneEngineParams);
 
@@ -849,7 +852,7 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
         metaNeuralResponseEngineNoiseFreeParams.contrast0 = 0;
         metaNeuralResponseEngineNoiseFreeParams.contrast1 = 1;
         metaNeuralResponseEngineNoiseFreeParams.neuralEngine = theNeuralEngine;
-    
+
         metaNeuralResponseEngineNoisyInstanceParams = nreNoisyInstancesMetaContrast;
         metaNeuralResponseEngineNoisyInstanceParams.neuralEngine = theNeuralEngine;
     end
@@ -868,19 +871,19 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
                 'trainFlag', 'none', ...
                 'testFlag', 'random', ...
                 'nTrain', 1, 'nTest', nTest);
-    
+
         case {'rceTemplateDistance'}
             theClassifierEngine = responseClassifierEngine(@rceTemplateDistance);
             classifierEngineParams = struct(...
                 'trainFlag', 'none', ...
                 'testFlag', 'random', ...
                 'nTrain', 1, 'nTest', nTest);
-    
+
         case 'rcePcaSVM'
             if (nTrain == 1)
                 error('Does not really make sense to use rcePcaSVM with only 1 training instance');
             end
-    
+
             pcaSVMParams = struct(...
                 'PCAComponentsNum', 2, ...          % number of PCs used for feature set dimensionality reduction
                 'crossValidationFoldsNum', 10, ...  % employ a 10-fold cross-validated linear
@@ -891,7 +894,7 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
             classifierPara = struct('trainFlag', 'none', ...
                 'testFlag', 'random', ...
                 'nTrain', nTrain, 'nTest', nTest);
-    
+
         otherwise
             error('Unsupported response classifier engine: ''%s''.', whichClassifierEngine)
     end % switch (whichClassifierEngine)
@@ -916,9 +919,9 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     %
     % See t_spatialCSF.m for more on options of the two different mode of
     % operation (fixed numer of trials vs. adaptive
-    
+
     psychometricCurveSamplesNum = options.psychometricCurveSamplesNum;
-    
+
     questEnginePara = struct( ...
         'qpPF',@qpPFWeibullLog, ...
         'minTrial', nTest*psychometricCurveSamplesNum, ...
@@ -930,17 +933,17 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     % Setup figures
     psychometricCurvesFig = figure(floor(sum(datevec(datetime('now'))*100))); clf;
     set(psychometricCurvesFig, 'Position', [10 10 2000 800], 'Color', [1 1 1]);
-    
+
     subplotPosVectors = NicePlot.getSubPlotPosVectors(...
-           'rowsNum', 2, ...
-           'colsNum', length(examinedDirectionsOnLMplane), ...
-           'heightMargin',  0.06, ...
-           'widthMargin',    0.02, ...
-           'leftMargin',     0.02, ...
-           'rightMargin',    0.00, ...
-           'bottomMargin',   0.04, ...
-           'topMargin',      0.01);
-    
+        'rowsNum', 2, ...
+        'colsNum', length(examinedDirectionsOnLMplane), ...
+        'heightMargin',  0.06, ...
+        'widthMargin',    0.02, ...
+        'leftMargin',     0.02, ...
+        'rightMargin',    0.00, ...
+        'bottomMargin',   0.04, ...
+        'topMargin',      0.01);
+
     for idx = 1:length(examinedDirectionsOnLMplane)
         axTop{idx}  = subplot('Position', subplotPosVectors(1,idx).v);
         axBottom{idx} = subplot('Position', subplotPosVectors(2,idx).v);
@@ -950,7 +953,9 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
     % Compute threshold for each chromatic angle
     % See toolbox/helpers for functions createGratingSceneEngine, computeThreshold,
     % computePeformance
-    
+
+    theStrehlRatioOptimizedParams = [];
+
     logThreshold = zeros(1, length(examinedDirectionsOnLMplane));
     for iChromaDirection = 1:length(examinedDirectionsOnLMplane)
         if (useFixationalEMs)
@@ -959,61 +964,67 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
             trainFixationalEMObj = [];
             testFixationalEMObj = [];
         end
-    
+
         % Get the engine for the tested chromatic direction
         theSceneEngine = theTestSceneEngines{iChromaDirection};
-        
+
         % Set the sceneEngine's visualizeEachCompute property
         theSceneEngine.visualizeEachCompute = visualizeEachScene;
         theNullSceneEngine.visualizeEachCompute = visualizeEachScene;
 
-         % Create the sceMetaContrast scene engine
-         if (useMetaContrast)
-                % Instantiate meta contrast neural engine for this spatial
-                % frequency and use it to compute threshold
-                metaNeuralResponseEngineNoiseFreeParams.sceneEngine = theSceneEngine;
-        
-                theMetaNeuralEngine = neuralResponseEngine(...
-                    @nreNoiseFreeMetaContrast, ...
-                    @nreNoisyInstancesMetaContrast, ...
-                    metaNeuralResponseEngineNoiseFreeParams, ...
-                    metaNeuralResponseEngineNoisyInstanceParams);
-                
-                % Update visualizeEachCompute
-                theMetaNeuralEngine.visualizeEachCompute = theNeuralEngine.visualizeEachCompute;
+        % Create the sceMetaContrast scene engine
+        if (useMetaContrast)
+            % Instantiate meta contrast neural engine for this spatial
+            % frequency and use it to compute threshold
+            metaNeuralResponseEngineNoiseFreeParams.sceneEngine = theSceneEngine;
 
-                % Compute the threshold for our grating scene with meta scene and
-                % and neural response engines. This function does a lot of work,
-                % see the function itself, as well as function computePerformance.
-                [logThreshold(iChromaDirection), questObj, ~, psychometricCurveParams(iChromaDirection,:)] = ...
-                    computeThreshold(theMetaSceneEngine, theMetaNeuralEngine, theClassifierEngine, ...
-                    classifierEngineParams, thresholdPara, questEnginePara, ...
-                    'TAFC', true, ...
-                    'nullSceneEngineToEmploy', theNullSceneMetaEngine, ...
-                    'useMetaContrast', useMetaContrast, ...
-                    'trainFixationalEM', trainFixationalEMObj, ...
-                    'testFixationalEM', testFixationalEMObj, ...
-                    'visualizeStimulus', visualizeEachScene, ...
-                    'verbose', verbose, ...
-                    'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
-         else
+            theMetaNeuralEngine = neuralResponseEngine(...
+                @nreNoiseFreeMetaContrast, ...
+                @nreNoisyInstancesMetaContrast, ...
+                metaNeuralResponseEngineNoiseFreeParams, ...
+                metaNeuralResponseEngineNoisyInstanceParams);
+
+            % Update visualizeEachCompute
+            theMetaNeuralEngine.visualizeEachCompute = theNeuralEngine.visualizeEachCompute;
+
+            % Compute the threshold for our grating scene with meta scene and
+            % and neural response engines. This function does a lot of work,
+            % see the function itself, as well as function computePerformance.
+            [logThreshold(iChromaDirection), questObj, ~, psychometricCurveParams(iChromaDirection,:)] = ...
+                computeThreshold(theMetaSceneEngine, theMetaNeuralEngine, theClassifierEngine, ...
+                classifierEngineParams, thresholdPara, questEnginePara, ...
+                'TAFC', true, ...
+                'nullSceneEngineToEmploy', theNullSceneMetaEngine, ...
+                'useMetaContrast', useMetaContrast, ...
+                'trainFixationalEM', trainFixationalEMObj, ...
+                'testFixationalEM', testFixationalEMObj, ...
+                'visualizeStimulus', visualizeEachScene, ...
+                'verbose', verbose, ...
+                'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
+        else
             % Compute the threshold for our grating scene with the previously
             % defined neural and classifier engine.  This function does a lot
             % of work, see the function itself, as well as function
             % computePerformance.
             [logThreshold(iChromaDirection), questObj, ~, psychometricCurveParams(iChromaDirection,:)] = ...
-                    computeThreshold(theSceneEngine, theNeuralEngine, theClassifierEngine, ...
-                    classifierEngineParams, thresholdPara, questEnginePara, ...
-                    'TAFC', true, ...
-                    'nullSceneEngineToEmploy', theNullSceneEngine, ...
-                    'useMetaContrast', useMetaContrast, ...
-                    'trainFixationalEM', trainFixationalEMObj, ...
-                    'testFixationalEM', testFixationalEMObj, ...
-                    'visualizeStimulus', visualizeEachScene, ...
-                    'verbose', verbose, ...
-                    'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
-         end % useMetaContrast
-        
+                computeThreshold(theSceneEngine, theNeuralEngine, theClassifierEngine, ...
+                classifierEngineParams, thresholdPara, questEnginePara, ...
+                'TAFC', true, ...
+                'nullSceneEngineToEmploy', theNullSceneEngine, ...
+                'useMetaContrast', useMetaContrast, ...
+                'trainFixationalEM', trainFixationalEMObj, ...
+                'testFixationalEM', testFixationalEMObj, ...
+                'visualizeStimulus', visualizeEachScene, ...
+                'verbose', verbose, ...
+                'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
+        end % useMetaContrast
+
+
+        % Extract theStrehlRatioOptimizedParams is we have them
+        if (isfield(theMetaNeuralEngine.neuralPipeline, 'StrehlRatioOptimizedParams'))
+            theStrehlRatioOptimizedParams = theMetaNeuralEngine.neuralPipeline.StrehlRatioOptimizedParams;
+        end
+
 
         % Call computeThreshold one last time with threshold contrast to get the non-linearity metaData at
         % the thresholdContrat
@@ -1026,16 +1037,16 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
         [~, ~, ~, ~, ~,~,~, trialByTrialWhichMetaData] = ...
             computeThreshold(theSceneEngine, theNeuralEngine, theClassifierEngine, ...
-                    classifierEngineParams, thresholdParaFinal, questEngineParaFinal, ...
-                    'TAFC', true, ...
-                    'nullSceneEngineToEmploy', theNullSceneEngine, ...
-                    'useMetaContrast', false, ...
-                    'trainFixationalEM', trainFixationalEMObj, ...
-                    'testFixationalEM', testFixationalEMObj, ...
-                    'visualizeStimulus', visualizeEachScene, ...
-                    'verbose', true, ...
-                    'visualizeAllComponents', true, ...
-                    'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
+            classifierEngineParams, thresholdParaFinal, questEngineParaFinal, ...
+            'TAFC', true, ...
+            'nullSceneEngineToEmploy', theNullSceneEngine, ...
+            'useMetaContrast', false, ...
+            'trainFixationalEM', trainFixationalEMObj, ...
+            'testFixationalEM', testFixationalEMObj, ...
+            'visualizeStimulus', visualizeEachScene, ...
+            'verbose', true, ...
+            'visualizeAllComponents', true, ...
+            'maxVisualizedNoisyResponseInstances', maxVisualizedNoisyResponseInstances);
 
         % Print the non-linearity figure at the threshold contrast
         theKeys = keys(trialByTrialWhichMetaData);
@@ -1058,68 +1069,69 @@ for iRefContrast = 1:size(referenceLMSconeContrasts,1)
 
         end
 
-         % Plot stimulus & psychometric curve
-         figure(psychometricCurvesFig);
-         %set(psychometricCurvesFig, 'HandleVisibility', 'on');
-            
-         % This shows one frame of the scene.
-         visualizeEachComputeSave = theSceneEngine.visualizeEachCompute;
-         theSceneEngine.visualizeEachCompute = false;
-    
-         theSceneEngine.visualizeStaticFrame(...
+        % Plot stimulus & psychometric curve
+        figure(psychometricCurvesFig);
+        %set(psychometricCurvesFig, 'HandleVisibility', 'on');
+
+        % This shows one frame of the scene.
+        visualizeEachComputeSave = theSceneEngine.visualizeEachCompute;
+        theSceneEngine.visualizeEachCompute = false;
+
+        theSceneEngine.visualizeStaticFrame(...
             theSceneEngine.compute(1.0), ...
             'frameToVisualize', 1, ...
             'axesHandle', axTop{iChromaDirection});
-         theSceneEngine.visualizeEachCompute = visualizeEachComputeSave;
-    
-    
-         % Plot data and fitted psychometric curve
-         questObj.plotMLE(2.5,'para', psychometricCurveParams(iChromaDirection,:), ...
-                'axesHandle', axBottom{iChromaDirection});
-         drawnow;
-         %set(psychometricCurvesFig, 'HandleVisibility', 'off');
-        
+        theSceneEngine.visualizeEachCompute = visualizeEachComputeSave;
+
+
+        % Plot data and fitted psychometric curve
+        questObj.plotMLE(2.5,'para', psychometricCurveParams(iChromaDirection,:), ...
+            'axesHandle', axBottom{iChromaDirection});
+        drawnow;
+        %set(psychometricCurvesFig, 'HandleVisibility', 'off');
+
     end % iChromaDirection
 
     % Convert returned log threshold to linear threshold
     thresholdContrasts = 10 .^ logThreshold;
-    
+
     % The rms cone contrast with respect to the reference
     stimulusRMSLMconeContrast = sqrt(sum(theDeltaLMSconeContrastDirections.^2,1));
-    
+
     % Save thresholds
     fprintf('Saving to %s\n', fullfile(resultsFileBaseDir,thresholdsDataFileName));
 
     save(fullfile(resultsFileBaseDir,thresholdsDataFileName), ...
         'options', 'theLMSconeContrastDirections', 'theDeltaLMSconeContrastDirections', ...
-        'stimulusRMSLMconeContrast', 'examinedDirectionsOnLMplane', 'thresholdContrasts');
-    
+        'stimulusRMSLMconeContrast', 'examinedDirectionsOnLMplane', 'thresholdContrasts', ...
+        'theStrehlRatioOptimizedParams');
+
     % Figure for plotting the thresholds on the LM plane
     % along with the stimuli
     hFigStimuliAndThresholds = figure(2346); clf;
     set(hFigStimuliAndThresholds, 'Color', [1 1 1], 'Position', [10 10 1200 1200]);
     set(hFigStimuliAndThresholds, 'HandleVisibility', 'off');
-    
+
     exportFig = true;
     initializeFig = true;
-    theThresholdAxes = []; 
+    theThresholdAxes = [];
     maxVisualizedThreshold = 0.5;
     figName = sprintf('PsychometricFunctionsReferenceLMScontrast_%2.2f_%2.2f_%2.2f', 100*referenceLMSconeContrast(1), 100*referenceLMSconeContrast(2), 100*referenceLMSconeContrast(3));
-   
-   % Plot the data
-   visualizeIsoThresholdEllipsesOnLMplane(...
-            theLMSconeContrastDirections, ...
-            theDeltaLMSconeContrastDirections, ...
-            stimulusRMSLMconeContrast, ...
-            examinedSpatialFrequencyCPD, ...
-            gratingSceneParams, ...
-            examinedDirectionsOnLMplane, ...
-            skippedDirections, ...
-            thresholdContrasts, ...
-            maxVisualizedThreshold, ...
-            referenceLMSconeContrast, ...
-            figureFileBaseDir, hFigStimuliAndThresholds, ...
-            exportFig, initializeFig, theThresholdAxes, figName);
+
+    % Plot the data
+    visualizeIsoThresholdEllipsesOnLMplane(...
+        theLMSconeContrastDirections, ...
+        theDeltaLMSconeContrastDirections, ...
+        stimulusRMSLMconeContrast, ...
+        examinedSpatialFrequencyCPD, ...
+        gratingSceneParams, ...
+        examinedDirectionsOnLMplane, ...
+        skippedDirections, ...
+        thresholdContrasts, ...
+        maxVisualizedThreshold, ...
+        referenceLMSconeContrast, ...
+        figureFileBaseDir, hFigStimuliAndThresholds, ...
+        exportFig, initializeFig, theThresholdAxes, figName);
 
     % Restore handle visibility so that a future close will close the figures
     hAllFigs = findall(groot,'Type','figure');
@@ -1162,118 +1174,118 @@ end
 function [theBackgroundSceneEngine, theNullSceneEngine, theTestSceneEngines] = configureStimulusSceneEngines(...
     theDeltaLMSconeContrastDirections, referenceLMSconeContrast, examinedSpatialFrequencyCPD, ...
     gratingSceneParams, contrastCorrection)
- 
-    % Create the NULL scene engine
-    gratingSceneParamsForBackgroundScene = gratingSceneParams;
-    gratingSceneParamsForBackgroundScene.sceneEngineName = sprintf('background stimulus engine');
 
-    % Create the BKGND stimulus engine
-    LMSconeContrastDirection = [0 0 0];
+% Create the NULL scene engine
+gratingSceneParamsForBackgroundScene = gratingSceneParams;
+gratingSceneParamsForBackgroundScene.sceneEngineName = sprintf('background stimulus engine');
 
-    theBackgroundSceneEngine = createGratingSceneEngine(...
-            LMSconeContrastDirection, ...
-            examinedSpatialFrequencyCPD, ...
-            gratingSceneParamsForBackgroundScene);
+% Create the BKGND stimulus engine
+LMSconeContrastDirection = [0 0 0];
 
-    % Create the NULL scene engine
-    gratingSceneParamsForNullScene = gratingSceneParams;
+theBackgroundSceneEngine = createGratingSceneEngine(...
+    LMSconeContrastDirection, ...
+    examinedSpatialFrequencyCPD, ...
+    gratingSceneParamsForBackgroundScene);
+
+% Create the NULL scene engine
+gratingSceneParamsForNullScene = gratingSceneParams;
 
 
-    % Add a name for the null stimulus engine
-    if (isempty(referenceLMSconeContrast))
-        gratingSceneParamsForNullScene.sceneEngineName = ...
-            sprintf('null stimulus engine (reference contrast = 0 0 0)');
-    elseif (isfield(gratingSceneParams, 'backgroundLMSconeExcitations'))
-        gratingSceneParamsForNullScene.sceneEngineName = ...
-            sprintf('null stimulus engine (reference contrast: %2.3f %2.3f %2.3f)', ...
-                referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3));
+% Add a name for the null stimulus engine
+if (isempty(referenceLMSconeContrast))
+    gratingSceneParamsForNullScene.sceneEngineName = ...
+        sprintf('null stimulus engine (reference contrast = 0 0 0)');
+elseif (isfield(gratingSceneParams, 'backgroundLMSconeExcitations'))
+    gratingSceneParamsForNullScene.sceneEngineName = ...
+        sprintf('null stimulus engine (reference contrast: %2.3f %2.3f %2.3f)', ...
+        referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3));
 
-        % Adjust the background LMS excitations if we get passed a
-        % referenceLMSconeContrast and backgroundLMSconeExcitations
-        if (~isempty(gratingSceneParamsForNullScene.backgroundLMSconeExcitations))
-            fprintf('\n\n>>>> Null scene background LMS before adjusting for reference contrast (%2.3f %2.3f %2.3f) were: (%2.3f %2.3f %2.3f)',...
-                referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(1), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(2), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(3));
+    % Adjust the background LMS excitations if we get passed a
+    % referenceLMSconeContrast and backgroundLMSconeExcitations
+    if (~isempty(gratingSceneParamsForNullScene.backgroundLMSconeExcitations))
+        fprintf('\n\n>>>> Null scene background LMS before adjusting for reference contrast (%2.3f %2.3f %2.3f) were: (%2.3f %2.3f %2.3f)',...
+            referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(1), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(2), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(3));
 
-            gratingSceneParamsForNullScene.backgroundLMSconeExcitations = ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations .* (1+referenceLMSconeContrast);
+        gratingSceneParamsForNullScene.backgroundLMSconeExcitations = ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations .* (1+referenceLMSconeContrast);
 
-            fprintf('\n>>>> Null scene background LMS after adjusting for reference contrast (%2.3f %2.3f %2.3f) are: (%2.3f %2.3f %2.3f)\n\n\n',...
-                referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(1), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(2), ...
-                gratingSceneParamsForNullScene.backgroundLMSconeExcitations(3));
-        end
+        fprintf('\n>>>> Null scene background LMS after adjusting for reference contrast (%2.3f %2.3f %2.3f) are: (%2.3f %2.3f %2.3f)\n\n\n',...
+            referenceLMSconeContrast(1), referenceLMSconeContrast(2), referenceLMSconeContrast(3), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(1), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(2), ...
+            gratingSceneParamsForNullScene.backgroundLMSconeExcitations(3));
+    end
+end
+
+% Create the null stimulus engine
+LMSconeContrastDirection = [0 0 0];
+theNullSceneEngine = createGratingSceneEngine(...
+    LMSconeContrastDirection, ...
+    examinedSpatialFrequencyCPD, ...
+    gratingSceneParamsForNullScene);
+
+% Store test scene engines
+theTestSceneEngines = cell(1,size(theDeltaLMSconeContrastDirections,2));
+
+if (~isempty(referenceLMSconeContrast)) && (isfield(gratingSceneParams, 'backgroundLMSconeExcitations'))
+    % Adjust the background LMS excitations if we get passed a
+    % referenceLMSconeContrast and backgroundLMSconeExcitations
+    gratingSceneParams.backgroundLMSconeExcitations = ...
+        gratingSceneParams.backgroundLMSconeExcitations .* (1+referenceLMSconeContrast);
+end
+
+
+% Create the test scene engines
+for iDir = 1:size(theDeltaLMSconeContrastDirections,2)
+    % Add a name to each test stimulus engine
+    gratingSceneParams.sceneEngineName = sprintf('test stimulus engine for delta contrast direction: %2.3f %2.3f %2.3f)', ...
+        theDeltaLMSconeContrastDirections(1,iDir), theDeltaLMSconeContrastDirections(2,iDir), theDeltaLMSconeContrastDirections(3,iDir));
+
+    % Correct the contrast so that we get (1+refC+deltaC)
+    % totalLMSdesired = backLMS * (1+refC+deltaC)
+    % totalLMSprovidedBySceneEngine = backLMS * (1+refC) .* (1+deltaC)
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-correctionC ) =
+    %                                             = backLMS * (1 + refC + deltaC-correctionC + (deltaC-correctionC)*refC)
+    %
+    % Equating totalLMSdesired == totalLMSprovidedBySceneEngineWithCorrection (to compute correctionC)               \leadsto
+    % backLMS * (1+refC+deltaC) = backLMS * (1 + refC + deltaC-correctionC + (deltaC-correctionC)*refC)              \leadsto
+    % backLMS * (1+refC+deltaC) = backLMS * (1 + refC + deltaC) + backLMS*(-correctionC + (deltaC-correctionC)*refC) \leadsto
+    % 1+refC+deltaC = 1 + refC + deltaC - correctionC + (deltaC-correctionC)*refC \leadsto
+    % -correctionC + (deltaC-correctionC)*refC = 0      \leadsto
+    % -correctionC -correctionC*refC = -deltaC*refC     \leadsto
+    % correctionC * (1+refC) = deltaC*refC              \leadsto
+    %
+    %
+    %  correctionC = deltaC*refC/(1+refC);
+    %
+    %
+    % Verifying:
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-correctionC )
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-deltaC*refC/(1+refC))
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC)- backLMS * (1+refC) * deltaC*refC/(1+refC))
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC)- backLMS * deltaC*refC
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) + backLMS * (1+refC)*deltaC - backLMS * deltaC*refC
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) + backLMS * deltaC
+    % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC + deltaC)
+
+    switch (contrastCorrection)
+        case 'accountForTotalContrastBeing_refC_PLUS_deltaC'
+            correctionC = theDeltaLMSconeContrastDirections(:,iDir) .* referenceLMSconeContrast(:) ./ (1+referenceLMSconeContrast(:));
+            assert(prod(size(correctionC)) == numel(referenceLMSconeContrast), 'Need to reshape the referenceLMSconeContrast');
+        otherwise
+            correctionC = [0 0 0]';
     end
 
-    % Create the null stimulus engine
-    LMSconeContrastDirection = [0 0 0];
-    theNullSceneEngine = createGratingSceneEngine(...
-            LMSconeContrastDirection, ...
-            examinedSpatialFrequencyCPD, ...
-            gratingSceneParamsForNullScene);
 
-    % Store test scene engines
-    theTestSceneEngines = cell(1,size(theDeltaLMSconeContrastDirections,2));
-
-    if (~isempty(referenceLMSconeContrast)) && (isfield(gratingSceneParams, 'backgroundLMSconeExcitations'))
-        % Adjust the background LMS excitations if we get passed a
-        % referenceLMSconeContrast and backgroundLMSconeExcitations
-        gratingSceneParams.backgroundLMSconeExcitations = ...
-                gratingSceneParams.backgroundLMSconeExcitations .* (1+referenceLMSconeContrast);
-    end
-
-
-    % Create the test scene engines
-    for iDir = 1:size(theDeltaLMSconeContrastDirections,2)
-        % Add a name to each test stimulus engine
-        gratingSceneParams.sceneEngineName = sprintf('test stimulus engine for delta contrast direction: %2.3f %2.3f %2.3f)', ...
-            theDeltaLMSconeContrastDirections(1,iDir), theDeltaLMSconeContrastDirections(2,iDir), theDeltaLMSconeContrastDirections(3,iDir));
-
-        % Correct the contrast so that we get (1+refC+deltaC)
-        % totalLMSdesired = backLMS * (1+refC+deltaC)
-        % totalLMSprovidedBySceneEngine = backLMS * (1+refC) .* (1+deltaC)
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-correctionC ) =
-        %                                             = backLMS * (1 + refC + deltaC-correctionC + (deltaC-correctionC)*refC)
-        %
-        % Equating totalLMSdesired == totalLMSprovidedBySceneEngineWithCorrection (to compute correctionC)               \leadsto
-        % backLMS * (1+refC+deltaC) = backLMS * (1 + refC + deltaC-correctionC + (deltaC-correctionC)*refC)              \leadsto
-        % backLMS * (1+refC+deltaC) = backLMS * (1 + refC + deltaC) + backLMS*(-correctionC + (deltaC-correctionC)*refC) \leadsto
-        % 1+refC+deltaC = 1 + refC + deltaC - correctionC + (deltaC-correctionC)*refC \leadsto
-        % -correctionC + (deltaC-correctionC)*refC = 0      \leadsto
-        % -correctionC -correctionC*refC = -deltaC*refC     \leadsto
-        % correctionC * (1+refC) = deltaC*refC              \leadsto
-        %
-        %
-        %  correctionC = deltaC*refC/(1+refC);
-        %
-        %
-        % Verifying:
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-correctionC )
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC-deltaC*refC/(1+refC))
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC)- backLMS * (1+refC) * deltaC*refC/(1+refC))
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) .* (1+ deltaC)- backLMS * deltaC*refC
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) + backLMS * (1+refC)*deltaC - backLMS * deltaC*refC
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC) + backLMS * deltaC
-        % totalLMSprovidedBySceneEngineWithCorrection = backLMS * (1+refC + deltaC)
-
-        switch (contrastCorrection)
-            case 'accountForTotalContrastBeing_refC_PLUS_deltaC'
-                correctionC = theDeltaLMSconeContrastDirections(:,iDir) .* referenceLMSconeContrast(:) ./ (1+referenceLMSconeContrast(:));
-                assert(prod(size(correctionC)) == numel(referenceLMSconeContrast), 'Need to reshape the referenceLMSconeContrast');
-            otherwise
-                correctionC = [0 0 0]';
-        end
-
-
-        % Create a grating scene engine with the examined chromatic direction
-        theTestSceneEngines{iDir} = createGratingSceneEngine(...
-            theDeltaLMSconeContrastDirections(:,iDir) - correctionC, ...
-            examinedSpatialFrequencyCPD, ...
-            gratingSceneParams);
-    end % iDir
+    % Create a grating scene engine with the examined chromatic direction
+    theTestSceneEngines{iDir} = createGratingSceneEngine(...
+        theDeltaLMSconeContrastDirections(:,iDir) - correctionC, ...
+        examinedSpatialFrequencyCPD, ...
+        gratingSceneParams);
+end % iDir
 
 end
 
@@ -1285,53 +1297,53 @@ function [figureFileBaseDir, resultsFileBaseDir] = setupFigureDirectory(theScrip
     whichNoiseFreeNre,whichNoisyInstanceNre,...
     whichClassifierEngine,mRGCOutputSignalType, mRGCLinearityString)
 
-    % Make sure local/figures directory exists so we can write out our figures in peace
-    projectBaseDir = ISETBioCSFGeneratorRootPath;
-    if (~exist(fullfile(projectBaseDir,'local', theScriptName, 'figures'),'dir'))
-        mkdir(fullfile(projectBaseDir,'local', theScriptName, 'figures'));
-        fprintf('Generated figure directory at %s\n', fullfile(projectBaseDir,'local', theScriptName, 'figures'))
-    end
+% Make sure local/figures directory exists so we can write out our figures in peace
+projectBaseDir = ISETBioCSFGeneratorRootPath;
+if (~exist(fullfile(projectBaseDir,'local', theScriptName, 'figures'),'dir'))
+    mkdir(fullfile(projectBaseDir,'local', theScriptName, 'figures'));
+    fprintf('Generated figure directory at %s\n', fullfile(projectBaseDir,'local', theScriptName, 'figures'))
+end
 
-    if (~exist(fullfile(projectBaseDir,'local', theScriptName, 'results'),'dir'))
-        mkdir(fullfile(projectBaseDir,'local', theScriptName, 'results'));
-        fprintf('Generated results directory at %s\n', fullfile(projectBaseDir,'local', theScriptName, 'figures'))
-    end
+if (~exist(fullfile(projectBaseDir,'local', theScriptName, 'results'),'dir'))
+    mkdir(fullfile(projectBaseDir,'local', theScriptName, 'results'));
+    fprintf('Generated results directory at %s\n', fullfile(projectBaseDir,'local', theScriptName, 'figures'))
+end
 
 
-    if (~isempty(mRGCLinearityString))
-        figureFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'figures', ...
-            sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s_%s', mfilename, ...
-            useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
-            whichClassifierEngine,mRGCOutputSignalType, mRGCLinearityString));
-    else
-        figureFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'figures', ...
-            sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
-            useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
-            whichClassifierEngine,mRGCOutputSignalType));
-    end
+if (~isempty(mRGCLinearityString))
+    figureFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'figures', ...
+        sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s_%s', mfilename, ...
+        useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
+        whichClassifierEngine,mRGCOutputSignalType, mRGCLinearityString));
+else
+    figureFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'figures', ...
+        sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
+        useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
+        whichClassifierEngine,mRGCOutputSignalType));
+end
 
-    if (~exist(figureFileBaseDir, 'dir'))
-        mkdir(figureFileBaseDir);
-        fprintf('Generated figure sub-directory at %s\n', figureFileBaseDir);
-    end
+if (~exist(figureFileBaseDir, 'dir'))
+    mkdir(figureFileBaseDir);
+    fprintf('Generated figure sub-directory at %s\n', figureFileBaseDir);
+end
 
-    if (~isempty(mRGCLinearityString))
-        resultsFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'results', ...
-            sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s_%s', mfilename, ...
-            useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
-            whichClassifierEngine,mRGCOutputSignalType, mRGCLinearityString));
-    else
-        resultsFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'results', ...
-            sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
-            useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
-            whichClassifierEngine,mRGCOutputSignalType));
-    end
+if (~isempty(mRGCLinearityString))
+    resultsFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'results', ...
+        sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s_%s', mfilename, ...
+        useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
+        whichClassifierEngine,mRGCOutputSignalType, mRGCLinearityString));
+else
+    resultsFileBaseDir = fullfile(projectBaseDir,'local',mfilename,'results', ...
+        sprintf('%s_Meta_%d_ConeContrast_%d_FEMs_%d_%s_%s_%s_%s', mfilename, ...
+        useMetaContrast,useConeContrast,useFixationalEMs,whichNoiseFreeNre,whichNoisyInstanceNre,...
+        whichClassifierEngine,mRGCOutputSignalType));
+end
 
-    
-    if (~exist(resultsFileBaseDir, 'dir'))
-        mkdir(resultsFileBaseDir);
-        fprintf('Generated figure sub-directory at %s\n', resultsFileBaseDir);
-    end
+
+if (~exist(resultsFileBaseDir, 'dir'))
+    mkdir(resultsFileBaseDir);
+    fprintf('Generated figure sub-directory at %s\n', resultsFileBaseDir);
+end
 
 
 

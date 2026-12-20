@@ -15,14 +15,14 @@ function dataOut = nreNoiseFreeMetaContrast(...
 %
 %    There are 2 ways to use this function.
 %
-%       [1] If called directly and with no arguments, 
+%       [1] If called directly and with no arguments,
 %           dataOut = nreScenePhotonNoise()
-%       it does not compute anything and simply returns a struct with the 
-%       defaultParams (optics and coneMosaic params) that define the neural 
+%       it does not compute anything and simply returns a struct with the
+%       defaultParams (optics and coneMosaic params) that define the neural
 %       compute pipeline for this computation.
 %
-%       [2] If called from a parent @neuralResponseEngine object, 
-%       it computes 'instancesNum' of cone photopigment excitation sequences 
+%       [2] If called from a parent @neuralResponseEngine object,
+%       it computes 'instancesNum' of cone photopigment excitation sequences
 %       in response to the passed 'sceneSequence'.
 %
 %    It is not a good idea to try to call this function with arguments
@@ -39,7 +39,7 @@ function dataOut = nreNoiseFreeMetaContrast(...
 %    sceneSequenceTemporalSupport   - the temporal support for the stimulus frames, in seconds
 %
 % Outputs:
-%    dataOut  - A struct that depends on the input arguments. 
+%    dataOut  - A struct that depends on the input arguments.
 %
 %               If called directly with no input arguments, the returned struct contains
 %               the defaultParams, which here is the empty struct.
@@ -49,7 +49,7 @@ function dataOut = nreNoiseFreeMetaContrast(...
 %
 %              .neuralResponses : matrix of neural responses.  The first dimension
 %                                 is number of instances.  Often there is just one.
-%                                 Each "column" of the second dimension 
+%                                 Each "column" of the second dimension
 %                                 is the response vector for one frame of the input.
 %                                 The third dimension indexes the frames.
 %              .temporalSupport : the temporal support of the neural
@@ -64,7 +64,7 @@ function dataOut = nreNoiseFreeMetaContrast(...
 %
 % Optional key/value input arguments:
 %   None.
-% 
+%
 % See Also:
 %     nreNoisyInstancesMetaContrast, t_metaContrastCSF
 
@@ -114,13 +114,13 @@ if (isempty(neuralEngine.neuralPipeline) | ~isfield(neuralEngine.neuralPipeline,
         actualSceneSequence, ...
         actualTemporalSupport, ...
         varargin{:});
-    
+
     % Store in canonical form that we can compute the real response quickly as done
     % below.
     noiseFreeResponsePipeline.response1 = ...
         (contrast1Response-noiseFreeResponsePipeline.response0)/noiseFreeResponsePipeline.contrast1;
     clear contrast1Response
-    
+
     % Save actual temporal support
     noiseFreeResponsePipeline.temporalSupportSecs = actualTemporalSupport;
 
@@ -157,9 +157,14 @@ if (returnTheNeuralPipeline)
         'temporalSupport', noiseFreeResponsePipeline.temporalSupportSecs);
 
     dataOut.noiseFreeResponsePipeline = noiseFreeResponsePipeline;
-    dataOut.StrehlRatioOptimizedParams = metaNeuralParams.neuralEngine.neuralPipeline.noiseFreeResponse.StrehlRatioOptimizedParams;
+
+    if (isfield(metaNeuralParams.neuralEngine.noiseFreeComputeParams.opticsParams, 'StrehlRatioOptimizedParams'))
+        dataOut.StrehlRatioOptimizedParams = metaNeuralParams.neuralEngine.noiseFreeComputeParams.opticsParams.StrehlRatioOptimizedParams;
+    else
+        dataOut.StrehlRatioOptimizedParams = [];
+    end
 else
-     dataOut = struct(...
+    dataOut = struct(...
         'neuralResponses', theNoiseFreeNeuralResponses, ...
         'temporalSupport', neuralEngine.neuralPipeline.noiseFreeResponse.temporalSupportSecs);
 end
