@@ -4,11 +4,7 @@
 
 % Examples:
 %{
-    % mRGCMosaic nre basic test: achromatic CSF
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
     validationThresholds                = [0.7078 0.3568 0.2316 0.2154 0.1821 0.1697 0.3192 0.9996];
-
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'mRGCMosaic', ...

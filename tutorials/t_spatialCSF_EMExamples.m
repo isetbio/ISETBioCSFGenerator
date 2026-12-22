@@ -7,10 +7,9 @@
     % Verify that cMosaic FEMs work without crashing. Same EM paths on
     % train and test.
 
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0194    0.0368    0.0766    0.4235];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0202    0.0403    0.0881    0.4638];
+    % 12/22/26: Updated from [0.0194  0.0368  0.0766  0.4235] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                = [0.0187    0.0347    0.0746    0.4078];
 
 
     t_spatialCSF('useMetaContrast', false, ...

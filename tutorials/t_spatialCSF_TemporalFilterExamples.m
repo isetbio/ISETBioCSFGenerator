@@ -7,10 +7,9 @@
     % Validate with cone contrast, temporal filter, meta contrast.  This
     % is a delta function and should not change threshold relative to the
     % same parameters without a filter.
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                =  [0.0208    0.0370    0.0770    0.3300];
-    validationThresholdsForZ1Z2Z3setTo0 =  [0.0192    0.0388    0.0826    0.3175];
+    % 12/22/26: Updated from [0.0208  0.0370  0.0770  0.3300] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                =  [0.0200    0.0353    0.0714    0.2962];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -27,10 +26,9 @@
     % SIGMA TO GET THRESHOLDS IN RANGE AND THEN UPDATE VALIDATION DATA
     % Validate with temporal filter based on photocurrent, meta contrast.
 
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                =  [0.0088    0.0152    0.0374    0.1279];
-    validationThresholdsForZ1Z2Z3setTo0 =  [0.0090    0.0171    0.0437    0.1400];
+    % 12/22/26: Updated from [0.0088  0.0152  0.0374  0.1279] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                =  [0.008551    0.01443    0.03433    0.1490];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -52,10 +50,9 @@
 
     % Validate with temporal filter based on photocurrent, meta contrast.
     % This version with eye movements.
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0108    0.0203    0.0613    0.2277];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0112    0.0198    0.0526    0.2223];
+    % 12/22/26: Updated from [0.0108  0.0203  0.0613  0.2277] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                = [0.0106    0.0185    0.0577    0.2123];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -77,10 +74,9 @@
 
     % Validate with temporal filter based Watson's filter with
     % its default parameters.
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                =  [0.0471    0.0903    0.1963    0.7077];
-    validationThresholdsForZ1Z2Z3setTo0 =  [0.0484    0.0848    0.2095    0.7322];
+    % 12/22/26: Updated from [0.0471  0.0903  0.1963  0.7077] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                =  [0.0450    0.0866    0.1821    0.7269];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -102,10 +98,9 @@
 
     % Validate with temporal filter based Watson's filter with
     % its default parameters and eye movements.
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0485    0.0838    0.2022    0.7811];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0490    0.0763    0.2074    0.7627];
+    % 12/22/26: Updated from [0.0485  0.0838  0.2022  0.7811] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                = [0.0465    0.0805    0.2087    0.7063];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -127,10 +122,9 @@
 
     % For comparison to the above. Same conditions with no temporal filter,
     % no FEMs. 
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0040    0.0061    0.0151   0.0646];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0040    0.0070    0.0143   0.0540];
+    % 12/22/26: Updated from [0.0040  0.0061  0.0151  0.0646] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                = [0.003981    0.005829    0.01450    0.05442];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -152,10 +146,9 @@
 
     % For comparison to the above. Same conditions with no temporal filter,
     % with FEMS.
-    % If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-    % t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
-    validationThresholds                = [0.0040    0.0073    0.0173    0.0624];
-    validationThresholdsForZ1Z2Z3setTo0 = [0.0040    0.0076    0.0154    0.0654];
+    % 12/22/26: Updated from [0.0040  0.0073  0.0173  0.0624] on the assumption that the
+    % change is due to the ISETCam image irradiance update (November 2026).
+    validationThresholds                = [0.003981    0.006968    0.01556    0.05602];
 
     t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...

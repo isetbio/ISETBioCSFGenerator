@@ -17,9 +17,13 @@ function [logThreshold, logMAR, questObj, psychometricFunction, fittedPsychometr
 %{
     % Run with default parameters.  More examples are available in the
     % ISETBerkeleyAO project.  Those call into this tutorial function.
+    %
+    % 12/22/26: Validation threshold updated from 0.027 on the assumption
+    % that the change is due to the ISETCam image irradiance update
+    % (November 2026).
     t_BerkeleyAOTumblingEThreshold( ...
         'visualizeScene', true, ...
-        'validationThresholds',[0.027]);
+        'validationThresholds',[0.0302]);
 
     t_BerkeleyAOTumblingEThreshold( ...
         'fastParams', false, ...

@@ -21,8 +21,6 @@
 % Example with Gaussian noise added on the noise-free photocurrent responses
 %
 
-% If ('zeroPistonAndTiltZernikeCoefficients', true) is passed to 
-% t_spactialCSF(), use the validationThresholdsForZ1Z2Z3setTo0 thresholds
 %
 % 12/21/26: Validation thresholds updated from
 %   [0.0108    0.0203    0.0613    0.2277]
@@ -30,7 +28,6 @@
 % image irradiance update in ISETCam (November 2026). That assumption was
 % not checked directly for this tutorial.
 validationThresholds = [0.0106    0.0185    0.0577    0.2123];
-%    validationThresholdsForZ1Z2Z3setTo0 = [0.0112    0.0198    0.0526    0.2223];
 
 t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
@@ -54,7 +51,16 @@ t_spatialCSF('useMetaContrast', true, ...
 % Example with Photocurrent noise added on the noise-free photocurrent responses
 %
 
-validationThresholds = [0.0265    0.0513    0.1384    0.4771];
+% 12/22/26: No validation check on this call. The photocurrent noise is
+% drawn inside a parfor loop in nreNoisyInstancesPhotocurrentNoise, so it
+% is not controlled by the rng seed and the thresholds differ from run to
+% run by more than the 1% validation tolerance. Two identical runs on
+% 12/22/26 gave
+%   [0.0257    0.0530    0.1550    0.5346]
+%   [0.0196    0.0521    0.1380    0.5609]
+% The values stored here previously were
+%   [0.0265    0.0513    0.1384    0.4771]
+% Restore the check once the noise is made reproducible.
 t_spatialCSF('useMetaContrast', true, ...
         'whichNoiseFreeNre', 'excitationsCmosaic', ...
         'whichNoisyInstanceNre', 'Photocurrent', ...
@@ -69,5 +75,4 @@ t_spatialCSF('useMetaContrast', true, ...
         'visualizeEachScene', false, ...
         'visualizeEachResponse', false, ...
         'responseVisualizationFunction', @nreVisualizeCMosaic, ...
-        'oiPadMethod', 'mean', ...
-        'validationThresholds', validationThresholds);
+        'oiPadMethod', 'mean');
