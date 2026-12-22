@@ -23,5 +23,10 @@ TODO:
 - Then restore the validation check on the second call in
   `t_spatialCSFCMosaicEyeMovementsPhotocurrent.m`. It was removed on 2026-12-22
   and the tutorial has a dated comment recording the old stored values.
+- Expect that the fix may shift other stored validation thresholds. Changing how
+  the noise is seeded can change the sequence of random draws elsewhere in a
+  run, so calls that pass today could fail the 1% check afterwards. After the
+  fix, rerun all the tutorials and examples and update any stored values that
+  moved. That is easy to mop up, but it may be needed.
 
 Remove this section once both are done.
