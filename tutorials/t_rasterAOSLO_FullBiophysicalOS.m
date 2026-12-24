@@ -1,5 +1,10 @@
 function t_rasterAOSLO_FullBiophysicalOS
 % UTTBSkip
+% SkipFile
+%
+% Skipped by the test runners (2026-12-24): with its default settings this
+% tutorial needs more than 64 GB of RAM, writes files larger than 100 GB,
+% and takes a long time (more than two hours).
     
 
     % Simulation parameters.
